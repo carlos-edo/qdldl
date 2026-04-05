@@ -1,5 +1,5 @@
 # Minimum version required
-cmake_minimum_required (VERSION 3.2)
+cmake_minimum_required (VERSION 3.5)
 
 # Project name
 project (qdldl)
@@ -104,7 +104,9 @@ include(GNUInstallDirs)
 # Static library
 add_library (qdldlstatic STATIC ${qdldl_src} ${qdldl_headers})
 # Give same name to static library output
+if(NOT BUILD_SHARED_LIBS)
 set_target_properties(qdldlstatic PROPERTIES OUTPUT_NAME qdldl)
+endif()
 
 # Declare include directories for the cmake exported target
 target_include_directories(qdldlstatic
@@ -129,6 +131,7 @@ install(FILES ${qdldl_headers} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/qdldl")
 # Install Shared Library
 # ----------------------------------------------
 # Create qdldl shared library
+if(BUILD_SHARED_LIBS)
 add_library (qdldl SHARED ${qdldl_src} ${qdldl_headers})
 
 # Declare include directories for the cmake exported target
@@ -142,6 +145,7 @@ install(TARGETS qdldl
 	LIBRARY       DESTINATION "${CMAKE_INSTALL_LIBDIR}"
 	ARCHIVE       DESTINATION "${CMAKE_INSTALL_LIBDIR}"
 	RUNTIME       DESTINATION "${CMAKE_INSTALL_BINDIR}")
+endif()
 
 # Create demo executable (linked to static library)
 add_executable (qdldl_example ${PROJECT_SOURCE_DIR}/examples/example.c)
